@@ -23,12 +23,16 @@ class BillPrinter {
 
         var totalAmount = 0
         for perf in invoice.performances {
+            let thisAmount = try calculateAmount(for: perf)
+            totalAmount += thisAmount
+        }
+
+        for perf in invoice.performances {
             let play = try getPlay(for: perf)
             let thisAmount = try calculateAmount(for: perf)
             let thisAmountFormatted = try formatInUSD(amountInCents: thisAmount)
             // print line for this order
             result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
-            totalAmount += thisAmount
         }
 
         let totalAmountFormatted = try formatInUSD(amountInCents: totalAmount)
