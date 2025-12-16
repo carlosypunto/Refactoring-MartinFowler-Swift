@@ -1,7 +1,7 @@
 import Testing
 @testable import TheatricalPlayers
 
-struct TheatricalPlayersTests {
+struct BillPrinterTests {
     @Test("example statement")
     func example_statement() throws {
         let invoice = Stubs.invoice
@@ -24,7 +24,7 @@ struct TheatricalPlayersTests {
 
     @Test("statement with new play types")
     func statement_with_new_play_types() throws {
-        #expect(throws: TheatricalPlayers.Error.unknownType("history")) {
+        #expect(throws: BillPrinter.Error.unknownType("history")) {
             let invoice = Stubs.invoiceNewPlays
             let plays = Stubs.newPlays
             let sut = BillPrinter(invoice: invoice, plays: plays)
