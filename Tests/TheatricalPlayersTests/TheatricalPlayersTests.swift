@@ -6,8 +6,10 @@ struct TheatricalPlayersTests {
     func example_statement() throws {
         let invoice = Stubs.invoice
         let plays = Stubs.plays
+        let sut = BillPrinter(invoice: invoice, plays: plays)
 
-        let result = try statement(invoice: invoice, plays: plays)
+        let result = try sut.statement()
+
         let expectedResult = """
             Statement for BigCo
              Hamlet: $650.00 (55 seats)
@@ -25,7 +27,9 @@ struct TheatricalPlayersTests {
         #expect(throws: TheatricalPlayers.Error.unknownType("history")) {
             let invoice = Stubs.invoiceNewPlays
             let plays = Stubs.newPlays
-            _ = try statement(invoice: invoice, plays: plays)
+            let sut = BillPrinter(invoice: invoice, plays: plays)
+
+            _ = try sut.statement()
         }
 
     }
