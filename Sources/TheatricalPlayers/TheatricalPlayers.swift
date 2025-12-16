@@ -20,11 +20,12 @@ class BillPrinter {
         formatter.locale = Locale(identifier: "en_US")
 
         for perf in invoice.performances {
-            let play = plays[perf.playId]!
-            let thisAmount = try calculateAmount(for: perf, play: play)
+            let thisAmount = try calculateAmount(for: perf)
 
             // add volume credits
             volumeCredits += max(perf.audience - 30, 0)
+
+            let play = try getPlay(for: perf)
 
             // add extra credit for every ten comedy attendees
             if play.type == "comedy" {
@@ -43,7 +44,15 @@ class BillPrinter {
         return result
     }
 
-    func calculateAmount(for perf: Performance, play: Play) throws -> Int {
+    func getPlay(for perf: Performance) throws -> Play {
+        guard let play = plays[perf.playId] else {
+            throw Error.playNotFound
+        }
+        return play
+    }
+
+    func calculateAmount(for perf: Performance) throws -> Int {
+        let play = try getPlay(for: perf)
         var charge = 0
 
         switch play.type {
