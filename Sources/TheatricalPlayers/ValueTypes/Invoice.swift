@@ -3,7 +3,11 @@ struct Performance {
     let audience: Int
 }
 
+extension Performance: Equatable {}
+
 struct Invoice {
     let customer: String
     let performances: [Performance]
 }
+
+extension Invoice: Equatable {}
