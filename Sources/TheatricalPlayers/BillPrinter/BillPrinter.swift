@@ -1,6 +1,6 @@
 import Foundation
 
-class BillPrinter {
+final class BillPrinter {
     let invoice: Invoice
     let plays: [String: Play]
 
