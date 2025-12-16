@@ -20,8 +20,6 @@ class BillPrinter {
         formatter.locale = Locale(identifier: "en_US")
 
         for perf in invoice.performances {
-            let thisAmount = try calculateAmount(for: perf)
-
             // add volume credits
             volumeCredits += max(perf.audience - 30, 0)
 
@@ -31,6 +29,8 @@ class BillPrinter {
             if play.type == "comedy" {
                 volumeCredits += Int(floor(Double(perf.audience) / 5))
             }
+
+            let thisAmount = try calculateAmount(for: perf)
 
             // print line for this order
             result += " \(play.name): \(formatter.string(from: NSNumber(value: thisAmount / 100))!) (\(perf.audience) seats)\n"
