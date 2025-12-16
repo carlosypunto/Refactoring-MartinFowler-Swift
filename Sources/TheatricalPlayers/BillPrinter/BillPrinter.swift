@@ -18,7 +18,8 @@ final class BillPrinterImpl: BillPrinter {
 
         for perf in invoice.performances {
             let play = try playResolver.getPlay(for: perf)
-            let thisAmount = try calculateAmount(for: perf)
+            let calculator = ChargeCalculator(playResolver: playResolver, performance: perf)
+            let thisAmount = try calculator.calculateCents()
             let thisAmountFormatted = try USDFormatter(amountInCents: thisAmount).format()
             // print line for this order
             result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
@@ -34,35 +35,36 @@ final class BillPrinterImpl: BillPrinter {
         return result
     }
 
-    func calculateAmount(for perf: Performance) throws -> Int {
-        let play = try playResolver.getPlay(for: perf)
-        var charge = 0
-
-        switch play.type {
-        case "tragedy":
-            charge = 40_000
-            if (perf.audience > 30) {
-                charge += 1_000 * (perf.audience - 30)
-            }
-            break
-        case "comedy":
-            charge = 30_000
-            if (perf.audience > 20) {
-                charge += 10_000 + 500 * (perf.audience - 20)
-            }
-            charge += 300 * perf.audience
-            break
-        default:
-            throw Error.unknownType(play.type)
-        }
-
-        return charge
-    }
+//    func calculateAmount(for perf: Performance) throws -> Int {
+//        let play = try playResolver.getPlay(for: perf)
+//        var charge = 0
+//
+//        switch play.type {
+//        case "tragedy":
+//            charge = 40_000
+//            if (perf.audience > 30) {
+//                charge += 1_000 * (perf.audience - 30)
+//            }
+//            break
+//        case "comedy":
+//            charge = 30_000
+//            if (perf.audience > 20) {
+//                charge += 10_000 + 500 * (perf.audience - 20)
+//            }
+//            charge += 300 * perf.audience
+//            break
+//        default:
+//            throw Error.unknownType(play.type)
+//        }
+//
+//        return charge
+//    }
 
     func computeTotalAmount() throws -> Int {
         var totalAmount = 0
         for perf in invoice.performances {
-            let thisAmount = try calculateAmount(for: perf)
+            let calculator = ChargeCalculator(playResolver: playResolver, performance: perf)
+            let thisAmount = try calculator.calculateCents()
             totalAmount += thisAmount
         }
         return totalAmount

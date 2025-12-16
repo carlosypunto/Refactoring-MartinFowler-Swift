@@ -25,7 +25,7 @@ struct BillPrinterImplTests {
 
     @Test("statement with new play types")
     func statement_with_new_play_types() throws {
-        #expect(throws: BillPrinterImpl.Error.unknownType("history")) {
+        #expect(throws: ChargeCalculator.Error.unexpecedPlayType) {
             let invoice = Stubs.invoiceNewPlays
             let plays = Stubs.newPlays
             let playResolver = PlayRepository(plays: plays)
