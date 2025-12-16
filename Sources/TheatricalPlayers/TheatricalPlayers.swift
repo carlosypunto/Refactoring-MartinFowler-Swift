@@ -19,8 +19,6 @@ class BillPrinter {
 
     func statement() throws -> String {
         var result = "Statement for \(invoice.customer)\n"
-        let volumeCredits = try computeTotalOfVolumeCredits()
-        let totalAmount = try computeTotalAmount()
 
         for perf in invoice.performances {
             let play = try getPlay(for: perf)
@@ -30,8 +28,11 @@ class BillPrinter {
             result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
         }
 
+        let totalAmount = try computeTotalAmount()
         let totalAmountFormatted = try formatInUSD(amountInCents: totalAmount)
         result += "Amount owed is \(totalAmountFormatted)\n"
+
+        let volumeCredits = try computeTotalOfVolumeCredits()
         result += "You earned \(volumeCredits) credits\n"
 
         return result
