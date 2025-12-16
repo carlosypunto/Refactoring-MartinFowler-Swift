@@ -24,15 +24,9 @@ class BillPrinter {
 
         for perf in invoice.performances {
             // add volume credits
-            volumeCredits += max(perf.audience - 30, 0)
+            volumeCredits += try getVolumeCredits(for: perf)
 
             let play = try getPlay(for: perf)
-
-            // add extra credit for every ten comedy attendees
-            if play.type == "comedy" {
-                volumeCredits += Int(floor(Double(perf.audience) / 5))
-            }
-
             let thisAmount = try calculateAmount(for: perf)
             let thisAmountFormatted = try formatInUSD(amountInCents: thisAmount)
             // print line for this order
@@ -78,6 +72,19 @@ class BillPrinter {
         }
 
         return charge
+    }
+
+    func getVolumeCredits(for perf: Performance) throws -> Int {
+        var volumeCredits = max(perf.audience - 30, 0)
+
+        let play = try getPlay(for: perf)
+
+        // add extra credit for every ten comedy attendees
+        if play.type == "comedy" {
+            volumeCredits += Int(floor(Double(perf.audience) / 5))
+        }
+
+        return volumeCredits
     }
 
     func formatInUSD(amountInCents amount: Int) throws -> String {
