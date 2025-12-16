@@ -1,7 +1,3 @@
-protocol PlayResolver {
-    func getPlay(withId playId: String) throws -> Play
-}
-
 final class PlayRepository: PlayResolver {
     let plays: [String: Play]
 

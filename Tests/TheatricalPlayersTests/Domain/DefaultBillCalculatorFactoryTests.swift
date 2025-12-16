@@ -1,18 +1,18 @@
 import Testing
 @testable import TheatricalPlayers
 
-struct BillPrinterFactoryTests {
+struct DefaultBillCalculatorFactoryTests {
     @Test func `WHEN init THEN it should have passed plays`() throws {
         let invoice = Stubs.invoice
-        let sut = BillPrinterFactory(invoice: invoice)
+        let sut = DefaultBillCalculatorFactory(invoice: invoice)
 
         let result = sut.create()
 
-        #expect(result is BillPrinterImpl)
+        #expect(result is DefaultBillCalculator)
     }
 }
 
-private extension BillPrinterFactoryTests {
+private extension DefaultBillCalculatorFactoryTests {
     enum Stubs {
         static let invoice = Invoice(
             customer: "BigCo",

@@ -1,13 +1,13 @@
 import Testing
 @testable import TheatricalPlayers
 
-struct BillPrinterImplTests {
+struct DefaultBillCalculatorTests {
     @Test("example statement")
     func example_statement() throws {
         let invoice = Stubs.invoice
         let plays = Stubs.plays
         let playResolver = PlayRepository(plays: plays)
-        let sut = BillPrinterImpl(invoice: invoice, playResolver: playResolver)
+        let sut = DefaultBillCalculator(invoice: invoice, playResolver: playResolver)
 
         let result = try sut.statement()
 
@@ -29,14 +29,14 @@ struct BillPrinterImplTests {
             let invoice = Stubs.invoiceNewPlays
             let plays = Stubs.newPlays
             let playResolver = PlayRepository(plays: plays)
-            let sut = BillPrinterImpl(invoice: invoice, playResolver: playResolver)
+            let sut = DefaultBillCalculator(invoice: invoice, playResolver: playResolver)
 
             _ = try sut.statement()
         }
     }
 }
 
-private extension BillPrinterImplTests {
+private extension DefaultBillCalculatorTests {
     enum Stubs {
         static let invoice = Invoice(
             customer: "BigCo",

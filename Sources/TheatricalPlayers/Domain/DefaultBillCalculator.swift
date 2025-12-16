@@ -1,10 +1,6 @@
 import Foundation
 
-protocol BillPrinter {
-    func statement() throws -> String
-}
-
-final class BillPrinterImpl: BillPrinter {
+final class DefaultBillCalculator: BillCalculator {
     let invoice: Invoice
     let playResolver: PlayResolver
 
