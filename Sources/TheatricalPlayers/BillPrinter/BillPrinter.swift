@@ -2,18 +2,18 @@ import Foundation
 
 final class BillPrinter {
     let invoice: Invoice
-    let plays: [String: Play]
+    let playResolver: PlayResolver
 
-    init(invoice: Invoice, plays: [String : Play]) {
+    init(invoice: Invoice, playResolver: PlayResolver) {
         self.invoice = invoice
-        self.plays = plays
+        self.playResolver = playResolver
     }
 
     func statement() throws -> String {
         var result = "Statement for \(invoice.customer)\n"
 
         for perf in invoice.performances {
-            let play = try getPlay(for: perf)
+            let play = try playResolver.getPlay(for: perf)
             let thisAmount = try calculateAmount(for: perf)
             let thisAmountFormatted = try USDFormatter(amountInCents: thisAmount).format()
             // print line for this order
@@ -30,15 +30,8 @@ final class BillPrinter {
         return result
     }
 
-    func getPlay(for perf: Performance) throws -> Play {
-        guard let play = plays[perf.playId] else {
-            throw Error.playNotFound
-        }
-        return play
-    }
-
     func calculateAmount(for perf: Performance) throws -> Int {
-        let play = try getPlay(for: perf)
+        let play = try playResolver.getPlay(for: perf)
         var charge = 0
 
         switch play.type {
@@ -82,7 +75,7 @@ final class BillPrinter {
 
     func calculateVolumeCredits(for perf: Performance) throws -> Int {
         var volumeCredits = max(perf.audience - 30, 0)
-        let play = try getPlay(for: perf)
+        let play = try playResolver.getPlay(for: perf)
         // add extra credit for every ten comedy attendees
         if play.type == "comedy" {
             volumeCredits += Int(floor(Double(perf.audience) / 5))

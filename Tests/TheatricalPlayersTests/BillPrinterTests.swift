@@ -6,7 +6,8 @@ struct BillPrinterTests {
     func example_statement() throws {
         let invoice = Stubs.invoice
         let plays = Stubs.plays
-        let sut = BillPrinter(invoice: invoice, plays: plays)
+        let playResolver = PlayRepository(plays: plays)
+        let sut = BillPrinter(invoice: invoice, playResolver: playResolver)
 
         let result = try sut.statement()
 
@@ -27,7 +28,8 @@ struct BillPrinterTests {
         #expect(throws: BillPrinter.Error.unknownType("history")) {
             let invoice = Stubs.invoiceNewPlays
             let plays = Stubs.newPlays
-            let sut = BillPrinter(invoice: invoice, plays: plays)
+            let playResolver = PlayRepository(plays: plays)
+            let sut = BillPrinter(invoice: invoice, playResolver: playResolver)
 
             _ = try sut.statement()
         }
