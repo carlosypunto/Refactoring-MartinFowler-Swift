@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import TheatricalPlayers
 
@@ -19,7 +20,7 @@ final class ChargeCalculatorTests {
     @Test("invalidPerformance")
     func WHEN_calculate_GIVEN_someInvalidPerformanceWhoseIdIsNotIncludedInTheSetOfAvailablePlays_THEN_itShouldThrowAnError() throws {
         sut = ChargeCalculator(playResolver: playResolver, performance: Stubs.someInvalidPerformance)
-        playResolver.someError = ChargeCalculator.Error.invalidPlayIdForPerformance
+        playResolver.someError = NSError()
         #expect(throws: ChargeCalculator.Error.invalidPlayIdForPerformance) {
             _ = try sut.calculateCents()
         }
@@ -54,22 +55,6 @@ final class ChargeCalculatorTests {
         #expect(throws: ChargeCalculator.Error.unexpecedPlayType) {
             _ = try sut.calculateCents()
         }
-    }
-}
-
-private final class FakePlayResolver: PlayResolver {
-    var receivedPerformance: Performance!
-    var getPlayCalled = false
-    var someError: Error?
-    var somePlay: Play!
-
-    func getPlay(for perf: Performance) throws -> Play {
-        getPlayCalled = true
-        receivedPerformance = perf
-        if let someError {
-            throw someError
-        }
-        return somePlay
     }
 }
 

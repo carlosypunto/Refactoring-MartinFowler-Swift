@@ -54,6 +54,8 @@ final class BillPrinterImpl: BillPrinter {
         return volumeCredits
     }
 
+    /*
+     */
     func calculateVolumeCredits(for perf: Performance) throws -> Int {
         var volumeCredits = max(perf.audience - 30, 0)
         let play = try playResolver.getPlay(for: perf)
