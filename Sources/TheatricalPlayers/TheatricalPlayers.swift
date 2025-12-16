@@ -34,14 +34,14 @@ class BillPrinter {
             }
 
             let thisAmount = try calculateAmount(for: perf)
-            let thisAmountFormatted = formatter.string(from: NSNumber(value: thisAmount / 100))!
+            let thisAmountFormatted = try formatInUSD(amountInCents: thisAmount)
             // print line for this order
             result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
 
             totalAmount += thisAmount
         }
 
-        let totalAmountFormatted = formatter.string(from: NSNumber(value: totalAmount / 100))!
+        let totalAmountFormatted = try formatInUSD(amountInCents: totalAmount)
         result += "Amount owed is \(totalAmountFormatted)\n"
         result += "You earned \(volumeCredits) credits\n"
 
@@ -78,5 +78,12 @@ class BillPrinter {
         }
 
         return charge
+    }
+
+    func formatInUSD(amountInCents amount: Int) throws -> String {
+        guard let formatted = formatter.string(from: NSNumber(value: amount / 100)) else {
+            throw Error.possibleNumberOutOfRange
+        }
+        return formatted
     }
 }

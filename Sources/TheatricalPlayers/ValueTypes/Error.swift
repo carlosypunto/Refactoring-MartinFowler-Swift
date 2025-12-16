@@ -1,6 +1,7 @@
 enum Error: Swift.Error {
     case unknownType(String)
     case playNotFound
+    case possibleNumberOutOfRange
 }
 
 extension Error: Equatable {
@@ -9,6 +10,8 @@ extension Error: Equatable {
         case (.unknownType(let left), .unknownType(let right)):
             left == right
         case (.playNotFound, .playNotFound):
+            true
+        case (.possibleNumberOutOfRange, .possibleNumberOutOfRange):
             true
         default:
             false
