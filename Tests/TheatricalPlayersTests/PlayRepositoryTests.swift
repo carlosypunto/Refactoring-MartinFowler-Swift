@@ -25,3 +25,13 @@ struct PlayRepositoryTests {
         }
     }
 }
+
+private extension PlayRepositoryTests {
+    enum Stubs {
+        static let plays: [String: Play] = [
+            "hamlet": Play(name: "Hamlet", type: "tragedy"),
+            "as-like": Play(name: "As You Like It", type: "comedy"),
+            "othello": Play(name: "Othello", type: "tragedy")
+        ]
+    }
+}
