@@ -1,13 +1,13 @@
 import Testing
 @testable import TheatricalPlayers
 
-struct BillPrinterTests {
+struct BillPrinterImplTests {
     @Test("example statement")
     func example_statement() throws {
         let invoice = Stubs.invoice
         let plays = Stubs.plays
         let playResolver = PlayRepository(plays: plays)
-        let sut = BillPrinter(invoice: invoice, playResolver: playResolver)
+        let sut = BillPrinterImpl(invoice: invoice, playResolver: playResolver)
 
         let result = try sut.statement()
 
@@ -25,14 +25,13 @@ struct BillPrinterTests {
 
     @Test("statement with new play types")
     func statement_with_new_play_types() throws {
-        #expect(throws: BillPrinter.Error.unknownType("history")) {
+        #expect(throws: BillPrinterImpl.Error.unknownType("history")) {
             let invoice = Stubs.invoiceNewPlays
             let plays = Stubs.newPlays
             let playResolver = PlayRepository(plays: plays)
-            let sut = BillPrinter(invoice: invoice, playResolver: playResolver)
+            let sut = BillPrinterImpl(invoice: invoice, playResolver: playResolver)
 
             _ = try sut.statement()
         }
-
     }
 }

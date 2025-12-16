@@ -1,4 +1,4 @@
-extension BillPrinter {
+extension BillPrinterImpl {
     enum Error: Swift.Error {
         case unknownType(String)
         case playNotFound
@@ -6,8 +6,8 @@ extension BillPrinter {
     }
 }
 
-extension BillPrinter.Error: Equatable {
-    static func ==(lhs: BillPrinter.Error, rhs: BillPrinter.Error) -> Bool {
+extension BillPrinterImpl.Error: Equatable {
+    static func ==(lhs: BillPrinterImpl.Error, rhs: BillPrinterImpl.Error) -> Bool {
         switch (lhs, rhs) {
         case (.unknownType(let left), .unknownType(let right)):
             left == right
