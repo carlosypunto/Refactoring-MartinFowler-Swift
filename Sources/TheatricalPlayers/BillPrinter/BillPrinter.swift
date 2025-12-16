@@ -4,14 +4,6 @@ final class BillPrinter {
     let invoice: Invoice
     let plays: [String: Play]
 
-    private lazy var formatter: NumberFormatter = {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .currency
-        formatter.currencyCode = "USD"
-        formatter.locale = Locale(identifier: "en_US")
-        return formatter
-    }()
-
     init(invoice: Invoice, plays: [String : Play]) {
         self.invoice = invoice
         self.plays = plays
@@ -23,13 +15,13 @@ final class BillPrinter {
         for perf in invoice.performances {
             let play = try getPlay(for: perf)
             let thisAmount = try calculateAmount(for: perf)
-            let thisAmountFormatted = try formatInUSD(amountInCents: thisAmount)
+            let thisAmountFormatted = try USDFormatter(amountInCents: thisAmount).format()
             // print line for this order
             result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
         }
 
         let totalAmount = try computeTotalAmount()
-        let totalAmountFormatted = try formatInUSD(amountInCents: totalAmount)
+        let totalAmountFormatted = try USDFormatter(amountInCents: totalAmount).format()
         result += "Amount owed is \(totalAmountFormatted)\n"
 
         let volumeCredits = try computeTotalOfVolumeCredits()
@@ -96,12 +88,5 @@ final class BillPrinter {
             volumeCredits += Int(floor(Double(perf.audience) / 5))
         }
         return volumeCredits
-    }
-
-    func formatInUSD(amountInCents amount: Int) throws -> String {
-        guard let formatted = formatter.string(from: NSNumber(value: amount / 100)) else {
-            throw Error.possibleNumberOutOfRange
-        }
-        return formatted
     }
 }
