@@ -48,20 +48,9 @@ final class BillPrinterImpl: BillPrinter {
     func computeTotalOfVolumeCredits() throws -> Int {
         var volumeCredits = 0
         for perf in invoice.performances {
+            let calculator = VolumeCreditsCalculator(playResolver: playResolver, performance: perf)
             // add volume credits
-            volumeCredits += try calculateVolumeCredits(for: perf)
-        }
-        return volumeCredits
-    }
-
-    /*
-     */
-    func calculateVolumeCredits(for perf: Performance) throws -> Int {
-        var volumeCredits = max(perf.audience - 30, 0)
-        let play = try playResolver.getPlay(for: perf)
-        // add extra credit for every ten comedy attendees
-        if play.type == "comedy" {
-            volumeCredits += Int(floor(Double(perf.audience) / 5))
+            volumeCredits += try calculator.calculate()
         }
         return volumeCredits
     }
