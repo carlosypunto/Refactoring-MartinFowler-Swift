@@ -21,25 +21,7 @@ class BillPrinter {
 
         for perf in invoice.performances {
             let play = plays[perf.playId]!
-            var thisAmount = 0
-
-            switch play.type {
-            case "tragedy":
-                thisAmount = 40_000
-                if (perf.audience > 30) {
-                    thisAmount += 1_000 * (perf.audience - 30)
-                }
-                break
-            case "comedy":
-                thisAmount = 30_000
-                if (perf.audience > 20) {
-                    thisAmount += 10_000 + 500 * (perf.audience - 20)
-                }
-                thisAmount += 300 * perf.audience
-                break
-            default:
-                throw Error.unknownType(play.type)
-            }
+            let thisAmount = try calculateAmount(for: perf, play: play)
 
             // add volume credits
             volumeCredits += max(perf.audience - 30, 0)
@@ -59,5 +41,29 @@ class BillPrinter {
         result += "You earned \(volumeCredits) credits\n"
 
         return result
+    }
+
+    func calculateAmount(for perf: Performance, play: Play) throws -> Int {
+        var charge = 0
+
+        switch play.type {
+        case "tragedy":
+            charge = 40_000
+            if (perf.audience > 30) {
+                charge += 1_000 * (perf.audience - 30)
+            }
+            break
+        case "comedy":
+            charge = 30_000
+            if (perf.audience > 20) {
+                charge += 10_000 + 500 * (perf.audience - 20)
+            }
+            charge += 300 * perf.audience
+            break
+        default:
+            throw Error.unknownType(play.type)
+        }
+
+        return charge
     }
 }
