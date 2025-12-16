@@ -4,6 +4,14 @@ class BillPrinter {
     let invoice: Invoice
     let plays: [String: Play]
 
+    private lazy var formatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = "USD"
+        formatter.locale = Locale(identifier: "en_US")
+        return formatter
+    }()
+
     init(invoice: Invoice, plays: [String : Play]) {
         self.invoice = invoice
         self.plays = plays
@@ -13,11 +21,6 @@ class BillPrinter {
         var totalAmount = 0
         var volumeCredits = 0
         var result = "Statement for \(invoice.customer)\n"
-
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .currency
-        formatter.currencyCode = "USD"
-        formatter.locale = Locale(identifier: "en_US")
 
         for perf in invoice.performances {
             // add volume credits
@@ -31,14 +34,15 @@ class BillPrinter {
             }
 
             let thisAmount = try calculateAmount(for: perf)
-
+            let thisAmountFormatted = formatter.string(from: NSNumber(value: thisAmount / 100))!
             // print line for this order
-            result += " \(play.name): \(formatter.string(from: NSNumber(value: thisAmount / 100))!) (\(perf.audience) seats)\n"
+            result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
 
             totalAmount += thisAmount
         }
 
-        result += "Amount owed is \(formatter.string(from: NSNumber(value: totalAmount / 100))!)\n"
+        let totalAmountFormatted = formatter.string(from: NSNumber(value: totalAmount / 100))!
+        result += "Amount owed is \(totalAmountFormatted)\n"
         result += "You earned \(volumeCredits) credits\n"
 
         return result
