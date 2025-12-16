@@ -17,7 +17,7 @@ final class BillPrinterImpl: BillPrinter {
         var result = "Statement for \(invoice.customer)\n"
 
         for perf in invoice.performances {
-            let play = try playResolver.getPlay(for: perf)
+            let play = try playResolver.getPlay(withId: perf.playId)
             let calculator = ChargeCalculator(playResolver: playResolver, performance: perf)
             let thisAmount = try calculator.calculateCents()
             let thisAmountFormatted = try USDFormatter(amountInCents: thisAmount).format()

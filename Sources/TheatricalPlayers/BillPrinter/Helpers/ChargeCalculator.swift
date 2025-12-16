@@ -11,7 +11,7 @@ final class ChargeCalculator {
         let play: Play
 
         do {
-            play = try playResolver.getPlay(for: performance)
+            play = try playResolver.getPlay(withId: performance.playId)
         } catch {
             throw ChargeCalculator.Error.invalidPlayIdForPerformance
         }

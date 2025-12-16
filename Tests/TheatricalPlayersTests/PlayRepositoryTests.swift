@@ -11,7 +11,7 @@ struct PlayRepositoryTests {
         let sut = PlayRepository(plays: Stubs.plays)
 
         let playId = "hamlet"
-        let result = try sut.getPlay(for: Performance(playId: playId, audience: 0))
+        let result = try sut.getPlay(withId: playId)
 
         let expectedPlay = Stubs.plays[playId]
         #expect(result == expectedPlay)
@@ -20,8 +20,7 @@ struct PlayRepositoryTests {
     @Test func `WHEN getPlay GIVEN some Performance with an non existing play id THEN it should throw an error`() throws {
         #expect(throws: PlayRepository.Error.playNotFound) {
             let sut = PlayRepository(plays: Stubs.plays)
-
-            _ = try sut.getPlay(for: Performance(playId: "notExists", audience: 0))
+            _ = try sut.getPlay(withId: "notExists")
         }
     }
 }

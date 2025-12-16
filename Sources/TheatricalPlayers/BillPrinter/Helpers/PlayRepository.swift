@@ -1,5 +1,5 @@
 protocol PlayResolver {
-    func getPlay(for perf: Performance) throws -> Play
+    func getPlay(withId playId: String) throws -> Play
 }
 
 final class PlayRepository: PlayResolver {
@@ -9,8 +9,8 @@ final class PlayRepository: PlayResolver {
         self.plays = plays
     }
 
-    func getPlay(for perf: Performance) throws -> Play {
-        guard let play = plays[perf.playId] else {
+    func getPlay(withId playId: String) throws -> Play {
+        guard let play = plays[playId] else {
             throw Error.playNotFound
         }
         return play

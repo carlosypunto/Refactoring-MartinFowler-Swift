@@ -13,7 +13,7 @@ final class VolumeCreditsCalculator {
         var volumeCredits = max(performance.audience - 30, 0)
         let play: Play
         do {
-            play = try playResolver.getPlay(for: performance)
+            play = try playResolver.getPlay(withId: performance.playId)
         } catch {
             throw Error.invalidPlayIdForPerformance
         }

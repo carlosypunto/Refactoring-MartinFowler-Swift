@@ -1,14 +1,14 @@
 @testable import TheatricalPlayers
 
 final class FakePlayResolver: PlayResolver {
-    var receivedPerformance: Performance!
+    var playId: String!
     var getPlayCalled = false
     var someError: Error?
     var somePlay: Play!
 
-    func getPlay(for perf: Performance) throws -> Play {
+    func getPlay(withId playId: String) throws -> Play {
         getPlayCalled = true
-        receivedPerformance = perf
+        self.playId = playId
         if let someError {
             throw someError
         }
