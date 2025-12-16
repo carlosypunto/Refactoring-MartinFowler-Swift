@@ -23,7 +23,7 @@ class BillPrinter {
         var volumeCredits = 0
         for perf in invoice.performances {
             // add volume credits
-            volumeCredits += try getVolumeCredits(for: perf)
+            volumeCredits += try calculateVolumeCredits(for: perf)
         }
 
         var totalAmount = 0
@@ -75,7 +75,7 @@ class BillPrinter {
         return charge
     }
 
-    func getVolumeCredits(for perf: Performance) throws -> Int {
+    func calculateVolumeCredits(for perf: Performance) throws -> Int {
         var volumeCredits = max(perf.audience - 30, 0)
 
         let play = try getPlay(for: perf)
