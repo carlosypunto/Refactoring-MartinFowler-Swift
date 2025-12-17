@@ -11,3 +11,7 @@ struct Bill {
     let totalAmountInCents: Int
     let earnedCredits: Int
 }
+
+
+extension BillLineItem: Equatable {}
+extension Bill: Equatable {}

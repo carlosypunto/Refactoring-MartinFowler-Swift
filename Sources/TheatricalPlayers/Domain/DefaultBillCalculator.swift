@@ -9,26 +9,32 @@ final class DefaultBillCalculator: BillCalculator {
         self.playResolver = playResolver
     }
 
-    func statement() throws -> String {
-        var result = "Statement for \(invoice.customer)\n"
+    func calculate() throws -> Bill {
+        var lines: [BillLineItem] = []
 
         for perf in invoice.performances {
             let play = try playResolver.getPlay(withId: perf.playId)
             let calculator = ChargeCalculator(playResolver: playResolver, performance: perf)
             let thisAmount = try calculator.calculateCents()
-            let thisAmountFormatted = try USDFormatter(amountInCents: thisAmount).format()
-            // print line for this order
-            result += " \(play.name): \(thisAmountFormatted) (\(perf.audience) seats)\n"
+
+            let line = BillLineItem(
+                playName: play.name,
+                amountInCents: thisAmount,
+                audienceCount: perf.audience
+            )
+
+            lines.append(line)
         }
 
         let totalAmount = try computeTotalAmount()
-        let totalAmountFormatted = try USDFormatter(amountInCents: totalAmount).format()
-        result += "Amount owed is \(totalAmountFormatted)\n"
-
         let volumeCredits = try computeTotalOfVolumeCredits()
-        result += "You earned \(volumeCredits) credits\n"
 
-        return result
+        return Bill(
+            customer: invoice.customer,
+            lines: lines,
+            totalAmountInCents: totalAmount,
+            earnedCredits: volumeCredits
+        )
     }
 
     func computeTotalAmount() throws -> Int {

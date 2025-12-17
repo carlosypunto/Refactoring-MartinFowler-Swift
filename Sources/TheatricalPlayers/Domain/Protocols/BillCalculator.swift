@@ -1,3 +1,3 @@
 protocol BillCalculator {
-    func statement() throws -> String
+    func calculate() throws -> Bill
 }

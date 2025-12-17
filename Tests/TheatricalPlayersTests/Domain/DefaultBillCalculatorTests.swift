@@ -9,17 +9,18 @@ struct DefaultBillCalculatorTests {
         let playResolver = PlayRepository(plays: plays)
         let sut = DefaultBillCalculator(invoice: invoice, playResolver: playResolver)
 
-        let result = try sut.statement()
+        let result = try sut.calculate()
 
-        let expectedResult = """
-            Statement for BigCo
-             Hamlet: $650.00 (55 seats)
-             As You Like It: $580.00 (35 seats)
-             Othello: $500.00 (40 seats)
-            Amount owed is $1,730.00
-            You earned 47 credits
-            
-            """
+        let expectedResult = Bill(
+            customer: "BigCo",
+            lines: [
+                .init(playName: "Hamlet", amountInCents: 65_000, audienceCount: 55),
+                .init(playName: "As You Like It", amountInCents: 58_000, audienceCount: 35),
+                .init(playName: "Othello", amountInCents: 50_000, audienceCount: 40),
+            ],
+            totalAmountInCents: 173_000,
+            earnedCredits: 47
+        )
         #expect(result == expectedResult)
     }
 
@@ -31,7 +32,7 @@ struct DefaultBillCalculatorTests {
             let playResolver = PlayRepository(plays: plays)
             let sut = DefaultBillCalculator(invoice: invoice, playResolver: playResolver)
 
-            _ = try sut.statement()
+            _ = try sut.calculate()
         }
     }
 }
