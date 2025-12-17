@@ -1,4 +1,4 @@
-class BillPlainTextGenerator: BillTextGenerator {
+final class BillPlainTextGenerator: BillTextGenerator {
     private let billCalculatorFactory: BillCalculatorFactory
 
     init(billCalculatorFactory: BillCalculatorFactory) {
@@ -12,8 +12,7 @@ class BillPlainTextGenerator: BillTextGenerator {
         var result = "Statement for \(bill.customer)\n"
 
         for line in bill.lines {
-            let formatted = try formatCents(line.amountInCents)
-            result += " \(line.playName): \(formatted) (\(line.audienceCount) seats)\n"
+            result += try generateTextOf(line)
         }
 
         let totalAmountFormatted = try formatCents(bill.totalAmountInCents)
@@ -21,6 +20,11 @@ class BillPlainTextGenerator: BillTextGenerator {
         result += "You earned \(bill.earnedCredits) credits\n"
 
         return result
+    }
+
+    private func generateTextOf(_ line: BillLineItem) throws -> String {
+        let formatted = try formatCents(line.amountInCents)
+        return " \(line.playName): \(formatted) (\(line.audienceCount) seats)\n"
     }
 
     private func formatCents(_ cents: Int) throws -> String {
